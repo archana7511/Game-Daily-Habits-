@@ -1,0 +1,165 @@
+{% extends 'header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Header Start (Gaming Style) -->
+<div class="container-fluid py-5 mb-5 text-center" 
+     style="background: url('{% static 'habitica/backgrounds/forest.png' %}') center/cover no-repeat; border-bottom: 4px solid #ffd700;">
+  <h1 class="display-3 fw-bold text-warning text-glow">⚔️ Create Your Account</h1>
+  <p class="lead text-light">Join the quest! Level up your life with habits, XP, and rewards 🎮</p>
+</div>
+<!-- Hero Header End -->
+
+<div class="container">
+  <div class="row justify-content-center">
+    <!-- Registration Form -->
+    <div class="col-lg-6 col-md-8">
+      <div class="card shadow-lg rounded-4 mb-5 mt-4 habit-card" 
+           style="background: rgba(15, 52, 96, 0.95); border: 2px solid #ffd700;">
+        <div class="card-body p-5">
+
+          <!-- Success Messages -->
+          {% if messages %}
+          <div id="messages-container" style="transition: opacity 1s ease-out;">
+              {% for message in messages %}
+                  <h6 class="alert alert-success p-2">{{ message }}</h6>
+              {% endfor %}
+          </div>
+          <script>
+              setTimeout(() => {
+                  const container = document.getElementById('messages-container');
+                  if (container) {
+                      container.style.opacity = '0';
+                      setTimeout(() => container.style.display = 'none', 1000); 
+                  }
+              }, 1200);
+          </script>
+          {% endif %}
+
+          <!-- Form -->
+          <form action="{% url 'user_action' %}" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
+            {% csrf_token %}
+
+            <div class="row mb-4">
+              <div class="form-group col-md-6">
+                <input type="text" class="form-control form-control-lg border-0" 
+                       id="name" name="Name" placeholder="🧙 Full Name" required>
+              </div>
+              <div class="form-group col-md-6">
+                <input type="text" class="form-control form-control-lg border-0" 
+                       id="username" name="username" placeholder="🎭 Username" required>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="form-group col-md-6">
+                <input type="text" class="form-control form-control-lg border-0" 
+                       id="phone" name="phone" placeholder="📞 Phone Number" required>
+                <div id="phoneError" class="text-danger small"></div>
+              </div>
+              <div class="form-group col-md-6">
+                <input type="email" class="form-control form-control-lg border-0" 
+                       id="email" name="Email" placeholder="📧 Email Address" required>
+                <div id="emailError" class="text-danger small"></div>
+              </div>
+            </div>
+
+            <div class="row mb-4">
+              <div class="form-group col-md-6">
+                <input type="password" class="form-control form-control-lg border-0" 
+                       id="password1" name="password" placeholder="🔒 Password" required>
+              </div>
+              <div class="form-group col-md-6">
+                <input type="password" class="form-control form-control-lg border-0" 
+                       id="password2" name="cpassword" placeholder="🔑 Confirm Password" required>
+                <div id="passwordError" class="text-danger small"></div>
+              </div>
+            </div>
+
+            <div class="form-group mb-4">
+              <textarea class="form-control form-control-lg border-0" 
+                        id="address" name="Address" placeholder="🏠 Address" rows="3" required></textarea>
+            </div>
+
+            <!-- Register Button -->
+            <div class="text-center mt-4">
+              <button type="submit" class="btn btn-warning btn-lg w-50 px-4 py-2 fw-bold shadow">
+                <i class="fas fa-dragon"></i> Begin Adventure
+              </button>
+            </div>
+          </form>
+
+          <!-- Login Link -->
+          <div class="text-center mt-3">
+            <p class="text-light">Already a hero? 
+              <a href="{% url 'user_login' %}" class="text-warning fw-bold">Login Now ⚡</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Validation Script -->
+<script>
+  function validateForm() {
+      let isValid = true;
+
+      // Phone validation
+      const phone = document.getElementById('phone').value;
+      const phoneError = document.getElementById('phoneError');
+      phoneError.textContent = '';
+      if (!/^[6789]\d{9}$/.test(phone)) {
+          phoneError.textContent = 'Phone must start with 6,7,8,9 and be 10 digits.';
+          isValid = false;
+      }
+
+      // Email validation
+      const email = document.getElementById('email').value;
+      const emailError = document.getElementById('emailError');
+      emailError.textContent = '';
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+          emailError.textContent = 'Invalid email address.';
+          isValid = false;
+      }
+
+      // Password validation
+      const password1 = document.getElementById('password1').value;
+      const password2 = document.getElementById('password2').value;
+      const passwordError = document.getElementById('passwordError');
+      passwordError.textContent = '';
+      if (password1 !== password2) {
+          passwordError.textContent = 'Passwords do not match.';
+          isValid = false;
+      }
+
+      return isValid;
+  }
+</script>
+
+<!-- Extra CSS for gaming vibe -->
+<style>
+  .form-control {
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    border-radius: 10px;
+    font-size: 16px;
+  }
+  .form-control:focus {
+    background: rgba(255,255,255,0.2);
+    color: #ffd700;
+    outline: none;
+    box-shadow: 0 0 10px #ffd700;
+  }
+  .text-glow {
+    text-shadow: 0 0 10px #ffd700, 0 0 20px #ffcc00;
+  }
+  .habit-card {
+    animation: fadeInUp 1s ease-in-out;
+  }
+</style>
+
+{% endblock content %}

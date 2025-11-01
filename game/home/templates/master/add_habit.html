@@ -1,0 +1,23 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="mt-5">
+    <h2 class="mb-4">Add New Habit</h2>
+    
+    {% if message %}
+        <div class="alert alert-info">{{ message }}</div>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">
+            <input type="text" name="name" class="form-control" placeholder="Habit Name" required>
+        </div>
+        <div class="mb-3">
+            <input type="number" name="points" class="form-control" placeholder="Points (default 10)">
+        </div>
+        <button type="submit" class="btn btn-primary">Add Habit</button>
+    </form>
+</div>
+{% endblock content %}

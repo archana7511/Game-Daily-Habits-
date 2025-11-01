@@ -1,0 +1,104 @@
+{% extends "master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary fw-bold">Top Scorer of the Day ({{ today }})</h2>
+
+    {% if top_users_data %}
+    <table class="table table-hover table-bordered text-center">
+        <thead class="table-success">
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>View Habits</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for data in top_users_data %}
+            <tr>
+                <td>{{ data.user.Name }}</td>
+                <td>{{ data.user.Email }}</td>
+                <td>
+                    {% if data.habits %}
+                        <button type="button" class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#modal{{ data.user.user_id }}">
+                            View Details
+                        </button>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Modal for habit details -->
+    {% for data in top_users_data %}
+        {% if data.habits %}
+        <div class="modal fade" id="modal{{ data.user.user_id }}" tabindex="-1" aria-labelledby="modalLabel{{ data.user.user_id }}" aria-hidden="true">
+            <div class="modal-dialog modal-lg modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header bg-success text-white">
+                        <h5 class="modal-title" id="modalLabel{{ data.user.user_id }}">{{ data.user.Name }} - Habit Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered text-center mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Habit</th>
+                                        <th>Points</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for uh in data.habits %}
+                                    <tr>
+                                        <td>{{ uh.habit.name }}</td>
+                                        <td>{{ uh.habit.points }}</td>
+                                        <td>
+                                            {% if uh.completed %}
+                                                <span class="badge bg-success p-2">Completed ✅</span>
+                                            {% else %}
+                                                <span class="badge bg-danger p-2">Pending ❌</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <strong>Total Points: {{ data.total_points }}</strong>
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+
+    {% else %}
+        <p class="text-center text-muted fs-5">No top scorer for today yet.</p>
+    {% endif %}
+</div>
+
+<style>
+.table-hover tbody tr:hover {
+    background-color: #d1e7dd !important;
+    transform: scale(1.01);
+    transition: 0.2s ease-in-out;
+}
+.badge {
+    font-size: 0.9rem;
+}
+.modal-dialog-scrollable {
+    max-height: 80vh;
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+{% endblock content %}

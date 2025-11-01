@@ -1,0 +1,90 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="pagetitle text-center">
+  <h1 class="fw-bold text-gradient" style="background: linear-gradient(45deg, #ff6a00, #ee0979); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+    🎮 Daily Habit Game - Admin Dashboard
+  </h1>
+  <p class="text-muted">Gamify habits, track points, and reward top performers!</p>
+</div>
+
+<!-- Admin Dashboard Gaming Style -->
+<div class="container mt-5">
+  <div class="row g-4">
+
+    <!-- User Progress Card -->
+    <div class="col-md-4">
+      <div class="card shadow-lg border-0 rounded-4 bg-dark text-white">
+        <div class="card-body text-center">
+          <img src="{% static 'master/assets/img/habitica/avatar.png' %}" alt="Avatar" class="rounded-circle mb-3" width="90">
+          <h4 class="fw-bold">Top Performer</h4>
+          <p class="text-warning">🏆 Current Leader: <strong>{{ top_user.Name }}</strong></p>
+          <div class="progress mt-3" style="height: 10px;">
+            <div class="progress-bar bg-success" role="progressbar" style="width: 75%"></div>
+          </div>
+          <small>XP: 750 / 1000</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Daily Habit Streak -->
+    <div class="col-md-4">
+      <div class="card shadow-lg border-0 rounded-4 bg-gradient" style="background: linear-gradient(135deg, #1d976c, #93f9b9);">
+        <div class="card-body text-center text-white">
+          <h4 class="fw-bold">🔥 Longest Streak</h4>
+          <p class="fs-3">12 Days</p>
+          <i class="fas fa-fire fa-3x text-warning"></i>
+          <p class="mt-3">User: <strong>{{ streak_user.Name }}</strong></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Badges Section -->
+    <div class="col-md-4">
+      <div class="card shadow-lg border-0 rounded-4 bg-light">
+        <div class="card-body text-center">
+          <h4 class="fw-bold text-primary">🏅 Earned Badges</h4>
+          <div class="d-flex justify-content-center gap-3 mt-3 flex-wrap">
+            <!-- Your uploaded badge image -->
+            <img src="{% static 'master/assets/img/badge.png' %}" alt="Custom Badge" width="70" height="70" class="rounded-circle border border-warning shadow-sm p-1 bg-white">
+            
+            <!-- Other Habitica badges -->
+            <img src="{% static 'master/assets/img/badge1.png' %}" alt="Badge" width="70" height="70" class="rounded-circle border border-warning shadow-sm p-1 bg-white">
+            <img src="{% static 'master/assets/img/badge3.png' %}" alt="Badge" width="70" height="70" class="rounded-circle border border-warning shadow-sm p-1 bg-white">
+          </div>
+          <p class="mt-3 text-muted">Rewarded for Consistency & Effort</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Styling -->
+<style>
+  .card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  .text-gradient {
+    font-family: 'Press Start 2P', cursive;
+    letter-spacing: 1px;
+  }
+
+  .badge {
+    border: 2px solid #ff6a00;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+  }
+
+  .badge:hover {
+    transform: scale(1.1);
+  }
+</style>
+{% endblock content %}

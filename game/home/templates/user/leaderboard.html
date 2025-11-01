@@ -1,0 +1,41 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary fw-bold">🏆 Winner Today ({{ today }})</h2>
+
+    {% if leaderboard %}
+        {% with winner=leaderboard.0 %}
+        <div class="card shadow-sm mb-4 text-center p-4" style="border-radius:15px;">
+            <!-- First Prize Badge Button -->
+            {% if winner.badge %}
+                <button class="btn btn-warning fw-bold mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#winnerInfo" aria-expanded="false" aria-controls="winnerInfo">
+                    {{ winner.badge }}
+                </button>
+            {% endif %}
+
+            <!-- Collapsible Winner Info: Name & Email -->
+            <div class="collapse mt-3" id="winnerInfo">
+                <h4 class="fw-bold">{{ winner.user.Name }}</h4>
+                <p>{{ winner.user.Email }}</p>
+            </div>
+        </div>
+        {% endwith %}
+    {% else %}
+        <p class="text-center text-muted">No winners today.</p>
+    {% endif %}
+</div>
+
+<style>
+.btn-warning {
+    font-size: 1rem;
+    border-radius: 25px;
+    padding: 0.5rem 1.5rem;
+    transition: transform 0.2s;
+}
+.btn-warning:hover {
+    transform: scale(1.05);
+}
+</style>
+{% endblock content %}

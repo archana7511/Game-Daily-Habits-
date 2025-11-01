@@ -1,0 +1,65 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-3 text-center text-warning fw-bold">My Daily Habits</h2>
+
+    <!-- Progress bar -->
+    <div class="mb-4">
+        <div class="progress" style="height: 25px; background-color: #333;">
+            <div class="progress-bar bg-warning" role="progressbar" style="width: {{ progress }}%;" aria-valuenow="{{ progress }}" aria-valuemin="0" aria-valuemax="100">
+                {{ progress }}% Completed
+            </div>
+        </div>
+    </div>
+
+    <div class="table-responsive shadow-lg rounded p-3" style="background: linear-gradient(145deg, #1e1e2f, #2e2e4f); color: #fff;">
+        <table class="table table-hover align-middle">
+            <thead class="text-center" style="background-color: #444; color: #ffcc00;">
+                <tr>
+                    <th scope="col">Habit</th>
+                    <th scope="col">Points</th>
+                    <th scope="col">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for uh in user_habits %}
+                <tr class="text-center" style="border-bottom: 1px solid #555;">
+                    <td class="fw-semibold">{{ uh.habit.name }}</td>
+                    <td>{{ uh.habit.points }}</td>
+                    <td>
+                        {% if uh.completed %}
+                            <span class="badge bg-success p-2">Completed ✅</span>
+                        {% else %}
+                            <a href="{% url 'toggle_habit' uh.habit.id %}" class="text-decoration-none">
+                                <span class="badge bg-danger p-2">Pending ❌</span>
+                            </a>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<style>
+    .table-hover tbody tr:hover {
+        background-color: #555 !important;
+        transform: scale(1.02);
+        transition: 0.2s ease-in-out;
+    }
+    .badge {
+        font-size: 0.9rem;
+    }
+    h2 {
+        letter-spacing: 1px;
+        text-shadow: 1px 1px 3px #000;
+    }
+    .progress-bar {
+        font-weight: bold;
+        color: #000;
+    }
+</style>
+{% endblock content %}

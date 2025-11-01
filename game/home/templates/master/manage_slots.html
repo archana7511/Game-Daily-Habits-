@@ -1,0 +1,100 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Manage Parking Slots</h2>
+
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const msg = document.getElementById("messages-container");
+            if (msg) msg.style.display = "none";
+        }, 3000);
+    </script>
+    {% endif %}
+
+    <div class="row">
+        <!-- Add Slot Form -->
+        <div class="col-md-4">
+            <div class="card shadow-lg border-0">
+                <div class="card-body">
+                    <h4 class="card-title text-center">Add New Slot</h4>
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="text" name="slot_number" class="form-control" placeholder="Slot Number" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="location" class="form-control" placeholder="Location">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="city" class="form-control" placeholder="City">
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" name="is_available" class="form-check-input" checked>
+                            <label class="form-check-label">Available</label>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Add Slot</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slot List -->
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-body">
+                    <h4 class="card-title text-center">Existing Slots</h4>
+                    <table class="table table-bordered table-hover">
+                        <thead class="bg-dark text-white">
+                            <tr>
+                                <th>#</th>
+                                <th>Slot Number</th>
+                                <th>Location</th>
+                                <th>City</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for slot in slots %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ slot.slot_number }}</td>
+                                <td>{{ slot.location|default:"-" }}</td>
+                                <td>{{ slot.city|default:"-" }}</td>
+                                <td>
+                                    {% if slot.is_available %}
+                                        <span class="badge bg-success">Available</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Occupied</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <a href="{% url 'edit_slot' slot.id %}" class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="{% url 'delete_slot' slot.id %}" 
+                                       onclick="return confirm('Are you sure you want to delete this slot?');"
+                                       class="btn btn-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted">No slots added yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

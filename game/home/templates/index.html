@@ -1,0 +1,140 @@
+{% extends 'header.html' %}
+{% load static %}
+{% block content %}
+
+<style>
+    /* Full page background black */
+    body {
+        background-color: #000 !important;
+        color: #fff; /* default text color white */
+    }
+
+    /* Adjust specific sections */
+    .domain, .container-xxl.py-5 {
+        background-color: #000 !important;
+    }
+
+    .bg-light {
+        background-color: #111 !important; /* dark card backgrounds */
+        color: #fff !important;
+    }
+
+    .text-primary {
+        color: #0d6efd !important; /* keep primary color for highlights */
+    }
+
+    .btn-light {
+        background-color: #333 !important;
+        color: #fff !important;
+        border-color: #555 !important;
+    }
+
+    input.form-control {
+        background-color: #111 !important;
+        color: #fff !important;
+        border-color: #555 !important;
+    }
+</style>
+
+<!-- Full Screen Search Start -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content" style="background-color: #000;">
+            <div class="modal-header border-0">
+                <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex align-items-center justify-content-center">
+                <div class="input-group" style="max-width: 600px;">
+                    <input type="text" class="form-control bg-transparent border-light text-white p-3" placeholder="Type search keyword">
+                    <button class="btn btn-light px-4"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Full Screen Search End -->
+
+<!-- Domain Search Start -->
+<div class="container-xxl domain mb-5" style="margin-top: 90px;">
+    <div class="container px-lg-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="section-title position-relative text-center mx-auto mb-4 pb-4 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px;">
+                    <h1 class="mb-3 text-white">Search Your Game</h1>
+                    <p class="mb-1 text-light">is a feature that allows users to quickly find and explore their favorite games. Instead of scrolling through long lists, players can simply type the name, category, or keyword of the game they want. The system instantly displays relevant results, making it easier to discover, compare, and select games.</p>
+                </div>
+
+                <div class="row g-3 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.com</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.net</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.org</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.us</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.eu</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                    <div class="col-lg-2 col-md-3 col-sm-4 col-6 text-center">
+                        <h5 class="fw-bold text-primary mb-1">.co.uk</h5>
+                        <p class="mb-0 text-light">$9.99/year</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Domain Search End -->
+
+<!-- About Start -->
+<div class="container-xxl py-5">
+    <div class="container px-lg-5">
+        <div class="row g-5 align-items-center">
+            <div class="col-lg-7 wow fadeInUp" data-wow-delay="0.1s">
+                <div class="section-title position-relative mb-4 pb-4">
+                    <h1 class="mb-2 text-white">Welcome to FREE GAME</h1>
+                </div>
+                <p class="mb-4 text-light">Welcome to Daily Game, your everyday hub for fun and entertainment! Here, you can explore a variety of exciting games designed to keep you engaged, relaxed, and challenged..</p>
+                <div class="row g-3">
+                    <div class="col-sm-4 wow fadeIn" data-wow-delay="0.1s">
+                        <div class="bg-dark rounded text-center p-4">
+                            <i class="fa fa-users-cog fa-2x text-primary mb-2"></i>
+                            <h2 class="mb-1 text-white" data-toggle="counter-up">1234</h2>
+                            <p class="mb-0 text-light">Experts</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 wow fadeIn" data-wow-delay="0.3s">
+                        <div class="bg-dark rounded text-center p-4">
+                            <i class="fa fa-users fa-2x text-primary mb-2"></i>
+                            <h2 class="mb-1 text-white" data-toggle="counter-up">1234</h2>
+                            <p class="mb-0 text-light">Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 wow fadeIn" data-wow-delay="0.5s">
+                        <div class="bg-dark rounded text-center p-4">
+                            <i class="fa fa-check fa-2x text-primary mb-2"></i>
+                            <h2 class="mb-1 text-white" data-toggle="counter-up">1234</h2>
+                            <p class="mb-0 text-light">Projects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <img class="img-fluid wow zoomIn" data-wow-delay="0.5s" src="{% static 'user/img/about.png' %}">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- About End -->
+
+{% endblock content %}

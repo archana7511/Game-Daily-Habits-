@@ -1,0 +1,85 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row">
+    <!-- Add Category Form Section (Left Side) -->
+    <div class="col-md-6 m-auto">
+        <div class="card shadow-lg border-radius-10">
+            <div class="card-header bg-gradient-primary text-white rounded-top">
+                <div class="card-title fs-4 text-center">Add New Category</div>
+                {% if messages %}
+                <div id="messages-container" style="transition: opacity 1s ease-out;">
+                    {% for message in messages %}
+                    <h6 class="alert alert-success p-2">{{ message }}</h6>
+                    {% endfor %}
+                </div>
+                <script>
+                    setTimeout(() => {
+                        const container = document.getElementById('messages-container');
+                        if (container) {
+                            container.style.opacity = '0';
+                            setTimeout(() => container.style.display = 'none', 1000);
+                        }
+                    }, 1200);
+                </script>
+                {% endif %}
+            </div>
+            <div class="card-body">
+                <form action="{% url 'add_category' %}" method="post">
+                    {% csrf_token %}
+                    <div class="form-group mb-4">
+                        <label for="ingredient_name" class="form-label text-dark"><strong>Category Name</strong></label>
+                        <input type="text" name="name" id="ingredient_name" class="form-control shadow-sm w-100"
+                            placeholder="Enter category name" required>
+                    </div>
+                    <div class="d-flex justify-content-center mt-4">
+                        <button type="submit" class="btn btn-success btn-lg w-50 hover-animate">
+                            <i class="fas fa-plus"></i> Add Category
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Existing Categories Section (Right Side) -->
+    <div class="col-md-6 m-auto mt-5">
+        <div class="card shadow-lg border-radius-10">
+            <div class="card-body">
+                <h4 class="card-title mb-4 text-info text-center">Existing Categories</h4>
+                <div class="table-responsive">
+                    <table class="table table-striped table-bordered table-hover">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>#</th>
+                                <th><strong>Category Name</strong></th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in data %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ i.name }}</td>
+                                <td>
+                                    <a href="{% url 'remove_category' %}?cat_id={{i.cat_id}}"
+                                        class="btn btn-danger btn-sm hover-animate">
+                                        <i class="fas fa-trash-alt"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">No categories available.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

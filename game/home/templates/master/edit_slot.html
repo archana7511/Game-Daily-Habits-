@@ -1,0 +1,55 @@
+{% extends "Master/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Edit Parking Slot</h2>
+
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const msg = document.getElementById("messages-container");
+            if (msg) msg.style.display = "none";
+        }, 3000);
+    </script>
+    {% endif %}
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-body">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <input type="text" name="slot_number" class="form-control" 
+                                   placeholder="Slot Number" value="{{ slot.slot_number }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="location" class="form-control" 
+                                   placeholder="Location" value="{{ slot.location }}">
+                        </div>
+                        <div class="mb-3">
+                            <input type="text" name="city" class="form-control" 
+                                   placeholder="City" value="{{ slot.city }}">
+                        </div>
+                        <div class="form-check mb-3">
+                            <input type="checkbox" name="is_available" class="form-check-input" 
+                                   {% if slot.is_available %}checked{% endif %}>
+                            <label class="form-check-label">Available</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Update Slot</button>
+                        <a href="{% url 'manage_slots' %}" class="btn btn-secondary w-100 mt-2">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

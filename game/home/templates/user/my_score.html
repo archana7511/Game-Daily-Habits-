@@ -1,0 +1,27 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-primary fw-bold">📊 My Score ({{ today }})</h2>
+
+    <div class="card shadow-sm text-center p-4 mx-auto" style="max-width: 400px; border-radius: 15px;">
+        <h4 class="fw-bold">{{ user.Name }}</h4>
+        <p>{{ user.Email }}</p>
+        <h3 class="text-success fw-bold">Total Points: {{ total_points }}</h3>
+    </div>
+</div>
+
+<style>
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+h2 {
+    letter-spacing: 1px;
+}
+</style>
+{% endblock content %}

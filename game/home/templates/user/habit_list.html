@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Habit List</h2>
+    <table class="table table-bordered table-striped">
+        <thead class="bg-primary text-white">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Points</th>
+                <th>Created At</th>
+                <th>Updated At</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for habit in habits %}
+            <tr>
+                <td>{{ habit.id }}</td>
+                <td>{{ habit.name }}</td>
+                <td>{{ habit.points }}</td>
+                <td>{{ habit.created_at|date:"F j, Y H:i" }}</td>
+                <td>{{ habit.updated_at|date:"F j, Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

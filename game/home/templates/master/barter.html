@@ -1,0 +1,52 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Include Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<div class="container-fluid py-5">
+    <h2 class="text-center mb-5 text-primary font-weight-bold">Completed Barters</h2>
+    
+    <table class="table table-hover table-striped table-responsive">
+        <thead class="thead-dark">
+            <tr>
+                <th><i class="fas fa-user-circle fa-lg me-2"></i>Buyer</th>
+                <th><i class="fas fa-user-circle fa-lg me-2"></i>Seller</th>
+                <th><i class="fas fa-box-open fa-lg me-2"></i>Barter Items</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i in data %}
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <strong>{{i.user.Name}}</strong><br>
+                                <small><i class="fas fa-map-marker-alt me-2"></i>{{i.user.Address}}</small><br>
+                                <small><i class="fas fa-phone-alt me-2"></i>{{i.user.phone_number}}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div>
+                                <strong>{{i.item.user.Name}}</strong><br>
+                                <small><i class="fas fa-map-marker-alt me-2"></i>{{i.item.user.Address}}</small><br>
+                                <small><i class="fas fa-phone-alt me-2"></i>{{i.item.user.phone_number}}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        <span>{{i.item_name}}</span>
+                        <i class="fas fa-exchange-alt fa-2x mx-3 text-warning"></i>
+                        <span>{{i.item.title}}</span>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock content %}

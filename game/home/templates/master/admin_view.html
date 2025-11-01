@@ -1,0 +1,57 @@
+{% extends "master/header.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Admin - Bookings</h2>
+
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => { const msg = document.getElementById("messages-container"); if(msg) msg.style.display="none"; }, 3000);
+    </script>
+    {% endif %}
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Slot</th>
+                <th>Location</th>
+                <th>City</th>
+                <th>Booked By</th>
+                <th>Booking Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.slot.slot_number }}</td>
+                <td>{{ booking.slot.location|default:"-" }}</td>
+                <td>{{ booking.slot.city|default:"-" }}</td>
+                <td>{{ booking.user.Name }}</td>
+                <td>{{ booking.status }}</td>
+                <td>
+                    <form method="POST" action="{% url 'update_booking_status' booking.id %}">
+                        {% csrf_token %}
+                        <select name="status" class="form-select form-select-sm mb-1">
+                            <option value="Confirmed" {% if booking.status == "Confirmed" %}selected{% endif %}>Confirmed</option>
+                            <option value="Cancelled" {% if booking.status == "Cancelled" %}selected{% endif %}>Cancelled</option>
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-secondary mb-1">Update</button>
+                    </form>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center">No bookings yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

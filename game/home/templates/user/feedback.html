@@ -1,0 +1,161 @@
+{% extends "USER/header.html" %}
+{% load static %}
+{% block content %}
+
+<!-- 🧙 Habitica-Themed Feedback Tavern -->
+
+<div class="container-fluid text-center py-5 mb-5" 
+     style="background: linear-gradient(135deg, #4B2C82, #2B6CB0, #4C51BF); color: #fff; box-shadow: 0 0 30px rgba(0,0,0,0.4);">
+  <h1 class="fw-bold display-5" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6);">
+    🏰 Feedback Tavern
+  </h1>
+  <p class="lead mb-4" style="font-style: italic;">Share your wisdom with the guild!</p>
+
+  {% if messages %}
+  <div id="messages-container" style="transition: opacity 1s ease-out;">
+    {% for message in messages %}
+      <div class="alert alert-success mx-auto shadow-sm" 
+           style="max-width: 400px; background: rgba(255,255,255,0.15); border: 1px solid #81E6D9; color: #fff;">
+        ✨ {{ message }}
+      </div>
+    {% endfor %}
+  </div>
+  <script>
+    setTimeout(() => {
+      const container = document.getElementById('messages-container');
+      if (container) {
+        container.style.opacity = '0';
+        setTimeout(() => container.style.display = 'none', 1000);
+      }
+    }, 1500);
+  </script>
+  {% endif %}
+</div>
+
+<div class="container mt-4">
+  <div class="row gy-4">
+
+    <!-- Feedback Form -->
+    <div class="col-lg-6 col-md-12">
+      <div class="card habitica-card border-0 rounded-4 shadow-lg">
+        <div class="card-body p-4">
+          <h3 class="text-center text-habitica mb-3">📜 Leave Your Message</h3>
+          <form method="post">
+            {% csrf_token %}
+            <div class="mb-4">
+              <textarea id="feedback" name="feedback" class="form-control habitica-input" rows="6"
+                        placeholder="Type your feedback here, adventurer..." required></textarea>
+            </div>
+            <button type="submit" class="btn habitica-btn w-100 fw-bold py-2">
+              💎 Submit Feedback
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Previous Feedbacks -->
+    <div class="col-lg-6 col-md-12">
+      <div class="card habitica-card border-0 rounded-4 shadow-lg">
+        <div class="card-body p-4">
+          <h3 class="text-center text-habitica mb-3">🕮 Previous Scrolls</h3>
+          {% if data %}
+          <table class="table table-hover text-center align-middle mb-0">
+            <thead style="background: linear-gradient(90deg, #6B46C1, #4299E1); color: #fff;">
+              <tr>
+                <th>Date</th>
+                <th>Feedback</th>
+                <th>Reply</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for feedback in data %}
+              <tr>
+                <td class="fw-bold">{{ feedback.date|date:"M j, Y" }}</td>
+                <td>{{ feedback.feedback }}</td>
+                <td>
+                  {% if feedback.reply %}
+                    <div class="alert alert-success py-1 mb-0 rounded-pill shadow-sm" 
+                         style="background: rgba(72,187,120,0.2); border: 1px solid #48BB78;">
+                      💬 {{ feedback.reply }}
+                    </div>
+                  {% else %}
+                    <span class="text-muted fst-italic">No reply yet</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+          {% else %}
+          <div class="alert alert-light text-center rounded-3 shadow-sm">
+            💤 No feedback yet — your first message could earn XP!
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- 🎨 Habitica-Inspired Styling -->
+<style>
+  body {
+    background: #F5F3FF;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .habitica-card {
+    background: linear-gradient(145deg, #ffffff, #e6e6fa);
+    border: 2px solid #A78BFA;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .habitica-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 30px rgba(139, 92, 246, 0.4);
+  }
+
+  .habitica-btn {
+    background: linear-gradient(90deg, #805AD5, #4299E1);
+    border: 2px solid #A78BFA;
+    border-radius: 10px;
+    color: #fff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .habitica-btn:hover {
+    background: linear-gradient(90deg, #9F7AEA, #3182CE);
+    box-shadow: 0 0 15px rgba(128, 90, 213, 0.6);
+    transform: translateY(-2px);
+  }
+
+  .habitica-input {
+    border: 2px solid #C4B5FD;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #2D3748;
+    transition: box-shadow .2s ease, border-color .2s ease;
+  }
+
+  .habitica-input:focus {
+    border-color: #805AD5;
+    box-shadow: 0 0 10px rgba(128, 90, 213, 0.4);
+  }
+
+  .text-habitica {
+    background: linear-gradient(90deg, #805AD5, #4299E1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+  }
+
+  ::placeholder {
+    color: #6B7280 !important;
+  }
+</style>
+
+{% endblock content %}

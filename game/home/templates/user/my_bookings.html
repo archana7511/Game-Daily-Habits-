@@ -1,0 +1,54 @@
+{% extends "user/header.html" %}
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">My Bookings</h2>
+
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => { const msg = document.getElementById("messages-container"); if(msg) msg.style.display="none"; }, 3000);
+    </script>
+    {% endif %}
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Slot</th>
+                <th>Location</th>
+                <th>City</th>
+                <th>Booking Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td>{{ booking.slot.slot_number }}</td>
+                <td>{{ booking.slot.location|default:"-" }}</td>
+                <td>{{ booking.slot.city|default:"-" }}</td>
+                <td>{{ booking.booking_time|date:"d M Y, H:i" }}</td>
+                <td>
+                    {% if booking.status == "Confirmed" %}
+                        <span class="badge bg-success">Confirmed</span>
+                    {% elif booking.status == "Cancelled" %}
+                        <span class="badge bg-danger">Cancelled</span>
+                    {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center">No bookings yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

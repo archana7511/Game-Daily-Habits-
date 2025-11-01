@@ -1,0 +1,63 @@
+{% extends 'user/header.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<style>
+    /* Full page background black */
+    body {
+        background-color: #000 !important;
+        color: #fff; /* default text color white */
+    }
+
+    /* Adjust specific sections */
+    .domain, .container-xxl.py-5 {
+        background-color: #000 !important;
+    }
+
+    .bg-light {
+        background-color: #111 !important; /* dark card backgrounds */
+        color: #fff !important;
+    }
+
+    .text-primary {
+        color: #0d6efd !important; /* keep primary color for highlights */
+    }
+
+    .btn-light {
+        background-color: #333 !important;
+        color: #fff !important;
+        border-color: #555 !important;
+    }
+
+    input.form-control {
+        background-color: #111 !important;
+        color: #fff !important;
+        border-color: #555 !important;
+    }
+</style>
+
+<!-- Full Screen Search Start -->
+<div class="modal fade" id="searchModal" tabindex="-1">
+    <div class="modal-dialog modal-fullscreen">
+        <div class="modal-content" style="background-color: #000;">
+            <div class="modal-header border-0">
+                <button type="button" class="btn bg-white btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body d-flex align-items-center justify-content-center">
+                <div class="input-group" style="max-width: 600px;">
+                    <input type="text" class="form-control bg-transparent border-light text-white p-3" placeholder="Type search keyword">
+                    <button class="btn btn-light px-4"><i class="bi bi-search"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Full Screen Search End -->
+
+
+
+
+{% endblock content %}
+    

@@ -1,0 +1,55 @@
+{% extends "user/header.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="text-center text-primary mb-4">Available Parking Slots</h2>
+
+    {% if messages %}
+    <div id="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags == 'success' %}alert-success{% else %}alert-danger{% endif %}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    </div>
+    <script>
+        setTimeout(() => {
+            const msg = document.getElementById("messages-container");
+            if (msg) msg.style.display = "none";
+        }, 3000);
+    </script>
+    {% endif %}
+
+    <div class="row">
+        {% for slot in slots %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h5 class="card-title">{{ slot.slot_number }}</h5>
+                    <p class="card-text">
+                        Location: {{ slot.location|default:"-" }}<br>
+                        City: {{ slot.city|default:"-" }}<br>
+                        Status: 
+                        {% if slot.is_available %}
+                            <span class="badge bg-success">Available</span>
+                        {% else %}
+                            <span class="badge bg-danger">Occupied</span>
+                        {% endif %}
+                    </p>
+                    {% if slot.is_available %}
+                        <a href="{% url 'book_slot' slot.id %}" class="btn btn-primary w-100">Book Now</a>
+                    {% else %}
+                        <button class="btn btn-secondary w-100" disabled>Booked</button>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted">
+            No slots available.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock content %}

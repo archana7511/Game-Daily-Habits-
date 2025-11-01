@@ -1,0 +1,49 @@
+{% extends 'master/header.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Include Font Awesome for icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+
+<div class="container-fluid py-5">
+    <h2 class="text-center mb-5 text-primary font-weight-bold">User List</h2>
+    
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered table-striped shadow-sm">
+            <thead class="thead-dark bg-primary text-white">
+                <tr>
+                    <th><i class="fas fa-user-circle fa-lg me-2"></i>Name</th>
+                    <th><i class="fas fa-map-marker-alt fa-lg me-2"></i>Address</th>
+                    <th><i class="fas fa-phone-alt fa-lg me-2"></i>Contact</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in data %}
+                    <tr>
+                        <td>
+                            <div class="d-flex align-items-center">
+                                <div>
+                                    <strong>{{ i.Name }}</strong><br>
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <small><i class="fas fa-map-marker-alt me-2"></i>{{ i.Address }}</small>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="d-flex flex-column">
+                                <small><i class="fas fa-phone-alt me-2"></i>{{ i.phone_number }}</small>
+                                <small><i class="fas fa-envelope me-2"></i>{{ i.Email }}</small>
+                            </div>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock content %}
